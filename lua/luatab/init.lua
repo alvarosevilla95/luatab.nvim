@@ -97,9 +97,13 @@ M.tabline = function()
     end
     line = line .. '%#TabLineFill#%='
     if vim.fn.tabpagenr('$') > 1 then
-        line = line .. '%#TabLine#%999XX'
+        line = line .. '%#TabLine#%999X' .. M.closeButton()
     end
     return line
+end
+
+M.closeButton = function()
+	return "X"
 end
 
 local setup = function(opts)
@@ -111,6 +115,7 @@ local setup = function(opts)
     if opts.separator then M.separator = opts.separator end
     if opts.cell then M.cell = opts.cell end
     if opts.tabline then M.tabline = opts.tabline end
+    if opts.closeButton then M.closeButton = opts.closeButton end
 
     vim.opt.tabline = '%!v:lua.require\'luatab\'.helpers.tabline()'
 end
