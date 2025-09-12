@@ -26,6 +26,8 @@ M.title = function(bufnr)
     elseif buftype == 'terminal' then
         local _, mtch = string.match(file, "term:(.*):(%a+)")
         return mtch ~= nil and mtch or vim.fn.fnamemodify(vim.env.SHELL, ':t')
+    elseif filetype == 'checkhealth' then
+        return "Health"
     elseif file == '' then
         return '[No Name]'
     else
@@ -56,6 +58,8 @@ M.devicon = function(bufnr, isSelected)
         icon, devhl = devicons.get_icon('markdown')
     elseif buftype == 'terminal' then
         icon, devhl = devicons.get_icon('zsh')
+    elseif filetype == 'checkhealth' then
+        icon, devhl = devicons.get_icon('checkhealth')
     else
         icon, devhl = devicons.get_icon(file, vim.fn.expand('#'..bufnr..':e'))
     end
